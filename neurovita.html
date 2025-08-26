@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NeuraVita — Aquario™</title>
+  <meta name="description" content="NeuraVita's Aquario™: a proactive, non‑surgical shunt add‑on designed to prevent ventricular catheter occlusions in hydrocephalus." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#c7d0ec;
+      --bg-soft:#8d9fd8;
+      --card:#111933;
+      --text:#0b1020;
+      --muted:#151f3d;
+      --primary:#6aa3ff;
+      --primary-2:#536ec4;
+      --accent:#9ef0a0;
+      --danger:#ff7b7b;
+      --shadow: 0 10px 30px rgba(0,0,0,0.3);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --maxw: 1120px;
+    }
+    *{box-sizing:border-box}
+    html, body {
+      margin:0;
+      padding:0;
+      background: var(--bg); /* or #0b1020 */
+      color: var(--text);
+      font-family: Inter, system-ui, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+    };color:var(--text);font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+
+    /* Nav */
+    .nav{position:sticky;top:0;z-index:50;background:rgba(11,16,32,0.7);backdrop-filter: blur(10px);border-bottom:1px solid rgba(255,255,255,0.06)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:0.3px}
+    .brand .logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--primary-2));display:grid;place-items:center;box-shadow:var(--shadow);}
+    .brand .logo span{font-weight:900;color:#081020}
+    .brand div:last-child {
+      color: #aab7e2;
+    }
+    .menu{display:flex;gap:18px;align-items:center}
+    .menu a{padding:10px 12px;border-radius:10px;color:#d6dcf1;white-space: nowrap; /* keep all words on one line */}
+    .menu a:hover{background:rgba(255,255,255,0.06);color:var(--text)}
+    .cta{padding:10px 14px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#051026;font-weight:700;box-shadow:var(--shadow)}
+
+    /* Hero */
+    .hero{padding:72px 0 28px;border-bottom:1px solid rgba(255,255,255,0.06);background:
+      radial-gradient(1200px 500px at 70% -20%, rgba(122,224,255,0.18), transparent),
+      radial-gradient(900px 400px at -10% 10%, rgba(106,163,255,0.18), transparent);
+    }
+    .hero-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:36px;align-items:center}
+    .eyebrow{display:inline-block;margin-bottom:10px;padding:6px 12px;border:1px solid rgba(255,255,255,0.14);border-radius:999px;color:var(--primary-2);font-weight:700;letter-spacing:.4px;text-transform:uppercase;font-size:12px}
+    h1{font-size:42px;line-height:1.1;margin:8px 0 14px}
+    .lead{font-size:20px;color:var(--muted);margin-bottom:22px}
+    .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+    .button{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,0.14);color:var(--text);font-weight:700}
+    .button.primary{border:none;background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#071224}
+    .mini{display:flex;gap:18px;margin-top:18px;color:var(--muted);font-size:14px}
+
+    /* Cards */
+    .section{padding:70px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+    .kicker{color:var(--primary-2);text-transform:uppercase;font-weight:800;letter-spacing:.35px;font-size:12px;margin-bottom:8px}
+    .h2{font-size:32px;margin:0 0 10px}
+    .sub{color:var(--muted);font-size:18px;margin:0 0 24px}
+
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.04),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+    .tag{display:inline-block;font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(255,255,255,0.06);color:var(--muted);margin-right:8px}
+    .big{font-size:40px;font-weight:900}
+
+    /* Timeline */
+    .timeline{position:relative;margin-top:12px}
+    .timeline::before{content:"";position:absolute;left:16px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--primary),transparent)}
+    .milestone{position:relative;display:grid;grid-template-columns:40px 1fr;gap:12px;margin:18px 0}
+    .dot{width:14px;height:14px;margin:4px 0 0 9px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-2));box-shadow:0 0 0 4px rgba(122,224,255,0.15)}
+    .milestone .title{font-weight:800}
+    .milestone p{margin:4px 0;color:var(--muted)}
+
+    /* Team */
+    .team{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .person{background:linear-gradient(180deg,rgba(255,255,255,0.05),rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:16px;text-align:center}
+    .avatar{width:70px;height:70px;border-radius:18px;margin:0 auto 10px;background:linear-gradient(135deg,var(--primary),var(--primary-2));display:grid;place-items:center;font-weight:900;color:#071224}
+    .role{color:var(--muted);font-size:14px}
+
+    /* Footer */
+    .footer{padding:40px 0;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr}
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .team{grid-template-columns:1fr 1fr}
+      .menu{display:none}
+      .menu.mobile{display:block;position:absolute;top:64px;right:16px;background:var(--card);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:10px;width:220px}
+      .menu.mobile a{display:block;padding:10px 12px}
+      .hamburger{display:block}
+    }
+    @media (min-width:981px){.hamburger{display:none}}
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top">
+        <div class="logo"><span>NV</span></div>
+        <div>NeuraVita</div>
+      </a>
+      <nav class="menu" aria-label="Primary">
+        <a href="#problem">Hydrocephalus</a>
+        <a href="#solution">Our Solution</a>
+        <a href="#how">How It Works</a>
+        <a href="#market">Market</a>
+        <a href="#model">Business</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#team">Team</a>
+        <!-- <a href="#gotomarket">Go‑to‑Market</a> -->
+        <!-- <a href="#ip">IP</a> -->
+        <a href="#contact">Talk to Us</a>
+      </nav>
+      <button class="hamburger button" aria-label="Open menu" onclick="toggleMobile()">☰</button>
+    </div>
+    <!-- <nav id="mobileMenu" class="menu mobile container" aria-label="Mobile"></nav> -->
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="hero">
+    <div class="container hero-grid">
+      <div>
+
+        <h1>Keep neurosurgeons away from avoidable repeat shunt surgeries.</h1>
+        <p class="lead">Aquario™ is a proactive, automated shunt add‑on that uses targeted vibrations to prevent ventricular catheter occlusions in hydrocephalus.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="button primary">Invest / Contact</a>
+          <a href="#solution" class="button">Explore Aquario™</a>
+        </div>
+        <div class="mini">
+          <div><span class="tag">7M+</span> affected globally</div>
+          <div><span class="tag">50%</span> shunts fail within 2 years</div>
+          <div><span class="tag">90%</span> due to proximal occlusion</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">At‑a‑glance</h3>
+        <div class="grid-2">
+          <div>
+            <div class="tag">Therapy</div>
+            <p class="sub">Preventative add‑on for VP shunts. Automated and periodically vibratory cleaning</p>
+          </div>
+          <!-- <div>
+            <div class="tag">Regulatory</div>
+            <p class="sub">Targeting FDA 510(k) pathway using accessory predicates; Q4 2029 submission goal.</p>
+          </div>
+          <div>
+            <div class="tag">Market</div>
+            <p class="sub">~1M global hydrocephalus surgeries annually; $200–400M US/EU revenue opportunity.</p>
+          </div>
+        -->
+          <div>
+            <div class="tag">Traction</div>
+            <p class="sub">2025 Hydrocephalus Association Engineering Award Winner</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section id="problem" class="section">
+    <div class="container">
+      <div class="kicker">Problem</div>
+      <h2 class="h2">Hydrocephalus care is dominated by shunt failure and repeat neurosurgeries.</h2>
+      <p class="sub">Excess cerebrospinal fluid (CSF) causes dangerous ventricular pressure. Shunts are the standard of care, yet failures are common and costly.</p>
+      <div class="grid-3">
+        <div class="card"><div class="big">7M+</div><div>People live with hydrocephalus worldwide.</div></div>
+        <div class="card"><div class="big">50%</div><div>Shunts fail within two years, often requiring urgent revision.</div></div>
+        <div class="card"><div class="big">90%</div><div>Failures are due to ventricular catheter occlusions.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution -->
+  <section id="solution" class="section">
+    <div class="container">
+      <div class="kicker">Solution</div>
+      <h2 class="h2">Aquario™ — a smart, battery‑powered add‑on for proactive, non‑surgical shunt maintenance.</h2>
+      <p class="sub">Aquario™ prevents occlusions by delivering precisely tuned vibrations along the shunt catheter to break up debris and restore flow.</p>
+      <div class="grid-3">
+        <div class="card"><strong>Automated Prevention</strong><p>Pre‑set frequency regimen; maintenance without hospital visits.</p></div>
+        <div class="card"><strong>Implant During Shunt Placement</strong><p>Designed to be added at initial VP shunt implantation.</p></div>
+        <div class="card"><strong>Lower Cost, Better Outcomes</strong><p>Reduce revisions, complications, and overall cost of care.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how" class="section">
+    <div class="container">
+      <div class="kicker">How it works</div>
+      <h2 class="h2">Targeted vibrations keep the catheter patent.</h2>
+      <div class="grid-3">
+        <div class="card"><span class="tag">1</span><strong>Implant</strong><p>Aquario™ is positioned proximally during shunt surgery.</p></div>
+        <div class="card"><span class="tag">2</span><strong>Activate</strong><p>The proximal implant vibrates or resonates at a set frequency.</p></div>
+        <div class="card"><span class="tag">3</span><strong>Propagate</strong><p>Vibrational energy travels along the catheter lumen.</p></div>
+        <div class="card"><span class="tag">4</span><strong>Unclog</strong><p>Deposits break apart, clearing holes and restoring CSF flow.</p></div>
+        <div class="card"><span class="tag">5</span><strong>Maintain</strong><p>Scheduled cycles prevent re‑occlusion and reduce revision risk.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Market -->
+  <section id="market" class="section">
+    <div class="container">
+      <div class="kicker">Market</div>
+      <h2 class="h2">Sizable, focused market ready for disruption.</h2>
+      <div class="grid-3">
+        <div class="card"><div class="big">~1M</div><div>Annual global hydrocephalus surgeries.</div></div>
+        <div class="card"><div class="big">75%</div><div>Of procedures are shunt‑related.</div></div>
+        <div class="card"><div class="big">$200–400M</div><div>US/EU revenue potential for Aquario™.</div></div>
+      </div>
+      <p class="sub">Preventative therapy with simple execution compared to salvage approaches; high clinical pain point and payor savings.</p>
+    </div>
+  </section>
+
+  <!-- Business Model / Exits -->
+  <section id="model" class="section">
+    <div class="container">
+      <div class="kicker">Business</div>
+      <h2 class="h2">Simple and attractive business model.</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Implant‑centric model</h3>
+          <ul>
+            <li>Add‑on device priced for hospital procurement.</li>
+            <li>Accessory classification leveraging 510(k) predicates.</li>
+            <li>Optional capital equipment later if needed.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Comparative exits</h3>
+          <p>With ~$20M revenue by 2035 and a 10× multiple, Aquario™ targets a ~$200M exit scenario, contingent on clinical and regulatory milestones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Go To Market -->
+  <!-- <section id="gotomarket" class="section">
+    <div class="container">
+      <div class="kicker">Go‑to‑Market</div>
+      <h2 class="h2">Enter through KOL neurosurgeons and pediatric centers.</h2>
+      <div class="grid-3">
+        <div class="card"><strong>Beachhead</strong><p>High‑volume pediatric neurosurgery centers; early adopters in academic hospitals.</p></div>
+        <div class="card"><strong>Validation</strong><p>Bench‑top model → animal safety study → pilot human study; publish early results.</p></div>
+        <div class="card"><strong>Reimbursement</strong><p>Cost‑savings model and accessory coding strategy.</p></div>
+        <div class="card"><strong>Partnerships</strong><p>Collaborate with shunt manufacturers; co‑distribution or licensing for scale.</p></div>
+      </div>
+    </div>
+  </section>  -->
+  <!-- Roadmap / Milestones -->
+  <section id="roadmap" class="section">
+    <div class="container">
+      <div class="kicker">Roadmap</div>
+      <h2 class="h2">Path to 510(k) and early adoption.</h2>
+      <div class="timeline">
+        <div class="milestone"><div class="dot"></div><div><div class="title">Q4 2025</div><p>Secure 3–5 surgeon champions / KOLs.</p></div></div>
+        <div class="milestone"><div class="dot"></div><div><div class="title">Q2 2027</div><p>Publish bench‑top results.</p></div></div>
+        <div class="milestone"><div class="dot"></div><div><div class="title">Q1 2028</div><p>Complete animal study; collect safety data.</p></div></div>
+        <div class="milestone"><div class="dot"></div><div><div class="title">Q2 2028</div><p>Obtain LOIs from 5–10 hospital systems.</p></div></div>
+        <div class="milestone"><div class="dot"></div><div><div class="title">Q3 2029</div><p>Finish first‑in‑human pilot.</p></div></div>
+        <div class="milestone"><div class="dot"></div><div><div class="title">Q4 2029</div><p>Submit FDA 510(k).</p></div></div>
+        <div class="milestone"><div class="dot"></div><div><div class="title">Q3 2030</div><p>Deliver first units to early adopters.</p></div></div>
+        <div class="milestone"><div class="dot"></div><div><div class="title">Q4 2031</div><p>In 30 hospitals.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Team -->
+  <section id="team" class="section">
+    <div class="container">
+      <div class="kicker">Team</div>
+      <h2 class="h2">Interdisciplinary team with veteran experience.</h2>
+      <div class="team">
+
+        <div class="person"><div class="avatar">AA</div><div><strong>Ahmad Alhayek</strong></div><div class="role">CEO · BS/MS in MechE</div></div>
+
+        <div class="person"><div class="avatar">ND</div><div><strong>Nick Demetriou</strong></div><div class="role">CMO · MD</div></div>
+
+        <div class="person"><div class="avatar">NT</div><div><strong>Neal Tsai</strong></div><div class="role">CTO · BS/MS in CompSci, MS in NeuroSci</div></div>
+        <div class="person"><div class="avatar">JG</div><div><strong>Jess Goldberg</strong></div><div class="role">CFO ·  MBA</div></div>
+      </div>
+      <div style="height:14px"></div>
+      <div class="grid-2">
+
+        <div class="card"><strong>Awards</strong><p>Hydrocephalus Association Engineering Award Winner — 2025</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Funding Ask -->
+  <section class="section">
+    <div class="container">
+      <div class="kicker">Raise</div>
+      <h2 class="h2">Seeking $50,000 in angel funding to complete PoC and prototyping.</h2>
+      <div class="grid-3">
+        <div class="card"><strong>Use of Proceeds</strong><p>Benchtop validation, alpha/beta prototypes with Hatch PD, and external manufacturing support.</p></div>
+        <div class="card"><strong>IP</strong><p>Provisional patent filing with Cooley support.</p></div>
+        <div class="card"><strong>Regulatory</strong><p>Build dossier toward 510(k) submission in Q4 2029.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="kicker">Contact</div>
+      <h2 class="h2">Let’s reduce avoidable shunt revision surgeries.</h2>
+      <div class="grid-2">
+
+        <div class="card">
+          <h3>Direct</h3>
+          <p>Email: <a href="mailto:aaa@u.northwestern.edu">aaa@u.northwestern.edu</a></p>
+          <p>Phone: <a href="tel:+17089790230">(708) 979‑0230</a></p>
+          <p class="sub">NeuraVita · Aquario™</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+      <div>© <span id="year"></span> NeuraVita. All rights reserved.</div>
+      <div style="color:var(--muted)">Aquario™ is an investigational device under development.</div>
+    </div>
+  </footer>
+
+  <style>
+    /* Inputs */
+    .input{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.12);background:rgba(7,12,26,0.6);color:var(--text);outline:none}
+    .input:focus{border-color:var(--primary)}
+    ul{margin:8px 0 0 18px;color:var(--muted)}
+  </style>
+
+  <script>
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click',e=>{
+        const id=a.getAttribute('href');
+        if(id.length>1){
+          const el=document.querySelector(id);
+          if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}
+        }
+      })
+    })
+
+    // Mobile menu clone
+    const primary=document.querySelector('.nav .menu');
+    const mobile=document.getElementById('mobileMenu');
+    //mobile.innerHTML=primary.innerHTML;
+    function toggleMobile(){
+      const isOpen=mobile.style.display==='block';
+      mobile.style.display=isOpen?'none':'block';
+    }
+
+    // Contact form (demo only)
+    function handleSubmit(e){
+      e.preventDefault();
+      const data=Object.fromEntries(new FormData(e.target).entries());
+      const note=document.getElementById('formNote');
+      note.textContent='Thanks '+(data.name||'')+' — we\'ll be in touch shortly.';
+      e.target.reset();
+    }
+
+    // Year
+    document.getElementById('year').textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
